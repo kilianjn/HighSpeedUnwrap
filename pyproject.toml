@@ -1,0 +1,39 @@
+[project]
+name = "asrecon"
+version = "1.0.0"
+description = "MRI recon routines for Akademiska Sjukhuset in Uppsala, Sweden"
+authors = [{ name = "Johan Berglund", email = "johan.berglund@akademiska.se" }]
+requires-python = ">=3.11,<3.13"
+readme = "README.md"
+classifiers = [
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+]
+dependencies = [
+    "numpy>=1.26.0,<2",
+    "holoviews>=1.17.1,<2",
+    "xarray>=2023.9.0,<2024",
+    "opencv-python>=4.8.1.78,<5",
+    "scikit-image>=0.22.0,<0.23",
+    "thinqpbo>=0.1.4,<0.2",
+    "julia>=0.6.2,<0.7",
+    "romeo-py",
+]
+
+[tool.uv]
+
+[tool.uv.build-backend]
+module-root = ""
+
+[tool.uv.sources]
+romeo-py = { path = "romeo_py-0.1.0-cp312-cp312-win_amd64.whl" }
+
+[build-system]
+requires = ["uv_build>=0.9.11,<0.10.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.0.3",
+]
